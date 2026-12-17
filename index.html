@@ -5,8 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>माझा DR</title>
 <meta name="theme-color" content="#E8650A">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="माझा DR">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.json">
@@ -33,7 +31,9 @@ document.getElementById('direct').href=APP;
 f.style.visibility='hidden';
 f.onload=function(){ok=true;f.style.visibility='visible';document.getElementById('wait').style.display='none';};
 f.src=APP;
-setTimeout(function(){if(!ok)document.getElementById('help').style.display='block';},15000);
+setTimeout(function(){if(!ok)document.getElementById('help').style.display='block';},8000);
+// आत उघडले नाही तर 12 सेकंदांनी थेट ॲपवर जा
+setTimeout(function(){if(!ok)location.replace(APP);},12000);
 </script>
 </body>
 </html>
