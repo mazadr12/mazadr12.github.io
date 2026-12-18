@@ -33,11 +33,18 @@ html,body{margin:0;height:100%;background:#FFF8F0;font-family:system-ui,sans-ser
 #wait img{width:96px;height:96px;border-radius:22px}
 #help{display:none;font-size:15px}
 #help a{display:inline-block;margin-top:8px;padding:12px 18px;border-radius:12px;background:#E8650A;color:#fff;text-decoration:none;font-weight:700}
+#inst{display:none;position:fixed;left:8px;right:8px;top:calc(8px + env(safe-area-inset-top));z-index:9;background:#fff;border:2px solid #E8650A;border-radius:14px;padding:10px 12px;box-shadow:0 4px 16px rgba(0,0,0,.25);align-items:center;gap:10px;font-size:15px;color:#3A2A10}
+#inst img{width:40px;height:40px;border-radius:10px}
+#inst .t{flex:1;line-height:1.3}
+#inst button{border:0;border-radius:10px;padding:10px 14px;font-size:15px;font-weight:700}
+#instGo{background:#E8650A;color:#fff}
+#instNo{background:transparent;color:#6B5A40}
 </style>
 </head>
 <body>
 <div id="wait"><img src="icon-192.png" alt="माझा DR"><div>ॲप उघडत आहे…</div>
 <div id="help">ॲप उघडत नसेल तर<br><a id="direct" href="#">इथे दाबा</a></div></div>
+<div id="inst"><img src="icon-192.png" alt=""><div class="t"><b>माझा DR</b> ॲप फोनवर घ्या</div><button id="instGo">📲 घ्या</button><button id="instNo" aria-label="नंतर">✕</button></div>
 <iframe id="app" title="माझा DR" allow="geolocation; clipboard-write" referrerpolicy="no-referrer"></iframe>
 <script>
 var APP='https://script.google.com/macros/s/AKfycbyES5ZPWhukm8Ut80EA5nKjWo8f56nsSYP27Ung7BdH3GYRNbrY3Uf-ZdgP56q5JzlMIA/exec';
@@ -49,6 +56,24 @@ f.src=APP;
 setTimeout(function(){if(!ok)document.getElementById('help').style.display='block';},8000);
 // आत उघडले नाही तर 12 सेकंदांनी थेट ॲपवर जा
 setTimeout(function(){if(!ok)location.replace(APP);},12000);
+// ॲप फोनवर घेण्याचे बटण (फक्त ब्राउझरमध्ये उघडल्यावर दिसते)
+var dp=null,bar=document.getElementById('inst');
+function hideBar(){bar.style.display='none';}
+var standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone;
+window.addEventListener('beforeinstallprompt',function(e){
+  e.preventDefault();dp=e;
+  var later=0;try{later=+localStorage.getItem('instLater')||0;}catch(x){}
+  if(!standalone&&Date.now()-later>86400000)bar.style.display='flex';
+});
+document.getElementById('instGo').onclick=function(){
+  if(!dp)return hideBar();
+  dp.prompt();dp.userChoice.then(function(){dp=null;hideBar();});
+};
+document.getElementById('instNo').onclick=function(){
+  try{localStorage.setItem('instLater',Date.now());}catch(x){}
+  hideBar();
+};
+window.addEventListener('appinstalled',hideBar);
 </script>
 </body>
 </html>
