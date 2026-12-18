@@ -3,7 +3,7 @@
   "short_name": "माझा DR",
   "start_url": "./",
   "scope": "./",
-  "display": "browser",
+  "display": "standalone",
   "background_color": "#FFF8F0",
   "theme_color": "#E8650A",
   "lang": "mr",
